@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block main_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0 text-dark">База клиентов</h2>
+</div>
+
+<div class="row">
+    <!-- Список клиентов с поиском -->
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <form method="get" class="row g-2">
+                    <div class="col-md-10">
+                        <input type="text" name="search_client" class="form-control" placeholder="Поиск клиента по имени или логину..." value="{{ search_client }}">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-accent w-100">Найти</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Клиент</th>
+                                <th>Назначенные тесты</th>
+                                <th class="text-end">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in clients %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">{{ client.get_full_name|default:client.username }}</div>
+                                    <small class="text-muted">@{{ client.username }}</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        {% for a in client.assignments.all %}
+                                        <div class="badge bg-light text-dark border d-flex align-items-center gap-2">
+                                            {{ a.test.title }}
+                                            <form method="post" style="display:inline">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="action" value="delete_assignment">
+                                                <input type="hidden" name="assignment_id" value="{{ a.id }}">
+                                                <button type="submit" class="btn-close" style="font-size: 8px;" onclick="return confirm('Отменить назначение?')"></button>
+                                            </form>
+                                        </div>
+                                        {% empty %}
+                                        <span class="text-muted small">Нет назначений</span>
+                                        {% endfor %}
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#assignModal{{ client.id }}">
+                                        Назначить тест
+                                    </button>
+                                    
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="assignModal{{ client.id }}" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header border-0">
+                                                    <h5 class="modal-title fw-bold">Назначить тест клиенту {{ client.username }}</h5>
+                                                    <button type="button" class="btn-close" data-bs-toggle="modal" data-bs-target="#assignModal{{ client.id }}"></button>
+                                                </div>
+                                                <form method="post">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="action" value="assign">
+                                                    <input type="hidden" name="client_id" value="{{ client.id }}">
+                                                    <div class="modal-body text-start">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Выберите тест</label>
+                                                            <select name="test_id" class="form-select select2-test" required>
+                                                                {% for test in tests %}
+                                                                <option value="{{ test.id }}">{{ test.title }} [{{ test.get_category_display }}]</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer border-0">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+                                                        <button type="submit" class="btn btn-accent">Назначить</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block main_content %}
+<h2>Результаты тестирования</h2>
+<div class="card mt-4 shadow-sm">
+    <div class="card-header bg-success text-white">
+        {{ assignment.test.title }} - Завершено {{ assignment.completed_at|date:"d.m.Y H:i" }}
+    </div>
+    <div class="card-body">
+        {% if results %}
+            {% for res in results %}
+            <div class="mb-4">
+                <h5>{{ res.scale.name }}</h5>
+                <div class="progress mb-2" style="height: 25px;">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: {{ res.score }}%;" aria-valuenow="{{ res.score }}" aria-valuemin="0" aria-valuemax="100">{{ res.score }} баллов</div>
+                </div>
+                <p><strong>Интерпретация:</strong> {{ res.interpretation }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">Расчет результатов в процессе или данные отсутствуют.</p>
+        {% endif %}
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Вернуться в кабинет</a>
+    </div>
+</div>
+{% endblock %}

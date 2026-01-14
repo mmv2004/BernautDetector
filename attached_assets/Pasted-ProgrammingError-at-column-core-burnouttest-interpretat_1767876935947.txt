@@ -1,0 +1,53 @@
+ProgrammingError at /
+column core_burnouttest.interpretation_type does not exist
+LINE 1: ...."description", "core_burnouttest"."instruction", "core_burn...
+                                                             ^
+Request Method:	GET
+Request URL:	http://bbd60c7f-7ed2-4254-808b-407e6f3c75ce-00-1g4ga845dzgnz.picard.replit.dev/
+Django Version:	5.2.9
+Exception Type:	ProgrammingError
+Exception Value:	
+column core_burnouttest.interpretation_type does not exist
+LINE 1: ...."description", "core_burnouttest"."instruction", "core_burn...
+                                                             ^
+Exception Location:	/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/db/backends/utils.py, line 105, in _execute
+Raised during:	core.views.dashboard
+Python Executable:	/nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/bin/python3
+Python Version:	3.11.9
+Python Path:	
+['/home/runner/workspace',
+ '/nix/store/zz7i75jb78idaz0rb1y1i4rzdyxq28vf-sitecustomize/lib/python/site-packages',
+ '/nix/store/yaps09f01jp3fd1405qlr0qz6haf6z03-python3.11-pip-25.0.1/lib/python3.11/site-packages',
+ '/nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python311.zip',
+ '/nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python3.11',
+ '/nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python3.11/lib-dynload',
+ '/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages',
+ '/nix/store/7hnr99nxrd2aw6lghybqdmkckq60j6l9-python3-3.11.9/lib/python3.11/site-packages',
+ '/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages',
+ '/nix/store/y0iwy8ma2m45pr23bw4r7lyz69v2b6wf-python3.11-setuptools-80.7.1/lib/python3.11/site-packages']
+Server time:	Thu, 08 Jan 2026 12:54:54 +0000
+Error during template rendering
+In template /home/runner/workspace/core/templates/core/psychologist_dashboard.html, error at line 50
+
+column core_burnouttest.interpretation_type does not exist LINE 1: ...."description", "core_burnouttest"."instruction", "core_burn... ^
+40	                    <thead>
+41	                        <tr>
+42	                            <th>Клиент</th>
+43	                            <th>Тест</th>
+44	                            <th>Статус</th>
+45	                            <th>Дата</th>
+46	                            <th>Действие</th>
+47	                        </tr>
+48	                    </thead>
+49	                    <tbody>
+50	                        {% for a in assignments %}
+51	                        <tr>
+52	                            <td>{{ a.client.username }}</td>
+53	                            <td>{{ a.test.title }}</td>
+54	                            <td>
+55	                                <span class="badge {% if a.status == 'completed' %}bg-success{% else %}bg-warning{% endif %}">
+56	                                    {{ a.get_status_display }}
+57	                                </span>
+58	                            </td>
+59	                            <td>{{ a.assigned_at|date:"d.m.Y" }}</td>
+60	                            <td>

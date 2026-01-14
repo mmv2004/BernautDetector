@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block main_content %}
+<h2>Личный кабинет</h2>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header accent-bg text-white">Назначенные тесты</div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Тест</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td>{{ assignment.test.title }}</td>
+                            <td>{{ assignment.get_status_display }}</td>
+                            <td>
+                                {% if assignment.status != 'completed' %}
+                                <a href="{% url 'take_test' assignment.id %}" class="btn btn-sm btn-accent">Пройти</a>
+                                {% else %}
+                                <a href="{% url 'test_result' assignment.id %}" class="btn btn-sm btn-outline-secondary">Результат</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3">У вас пока нет назначенных тестов.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

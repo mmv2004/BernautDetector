@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block main_content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <h2 class="fw-bold m-0 text-dark">История тестирований</h2>
+    <form method="get" class="d-flex gap-2 align-items-center">
+        <input type="text" name="q" class="form-control form-control-sm" placeholder="Поиск..." value="{{ query }}">
+        <select name="type" class="form-select form-select-sm" style="width: auto;">
+            <option value="">Все типы</option>
+            <option value="assigned" {% if test_type == 'assigned' %}selected{% endif %}>Назначенные</option>
+            <option value="self" {% if test_type == 'self' %}selected{% endif %}>Самостоятельные</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-accent"><i class="bi bi-filter"></i></button>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        {% if user.is_staff %}<th>Клиент</th>{% endif %}
+                        <th>Название теста</th>
+                        <th>Тип</th>
+                        <th>Дата завершения</th>
+                        <th class="text-end">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in results %}
+                    <tr>
+                        {% if user.is_staff %}
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-accent text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; font-size: 12px;">
+                                    {{ res.client.username|first|upper }}
+                                </div>
+                                <span>{{ res.client.get_full_name|default:res.client.username }}</span>
+                            </div>
+                        </td>
+                        {% endif %}
+                        <td><span class="fw-semibold">{{ res.test.title }}</span></td>
+                        <td>
+                            {% if res.assignment_type == 'assigned' %}
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3">Назначен</span>
+                            {% else %}
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3">Самостоятельно</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-muted">{{ res.completed_at|date:"d.m.Y H:i" }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'test_result' res.id %}" class="btn btn-sm btn-outline-accent">
+                                <i class="bi bi-eye me-1"></i> Просмотреть
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-journal-x fs-1 mb-3 d-block"></i>
+                            Результатов пока нет
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-subtle { background-color: #e0e7ff; }
+    .bg-success-subtle { background-color: #dcfce7; }
+</style>
+{% endblock %}
