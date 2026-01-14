@@ -32,18 +32,28 @@
 
 ---
 
-## 3. Открытие проекта в PyCharm
+## 3. Открытие проекта и создание виртуального окружения (venv)
 
 1. Скачайте все файлы проекта в одну папку (например, `burnout_project`).
 2. Запустите PyCharm.
 3. Нажмите **Open** и выберите папку с проектом.
-4. PyCharm предложит создать виртуальное окружение (Virtual Environment) — соглашайтесь. Если нет, перейдите в `Settings` -> `Project: burnout_project` -> `Python Interpreter` -> `Add Interpreter`.
+4. **Создание venv вручную (если PyCharm не предложил автоматически):**
+   - Откройте **Terminal** в нижней части PyCharm.
+   - Введите команду для создания окружения:
+     ```bash
+     python -m venv venv
+     ```
+   - **Активация окружения:**
+     - *На Windows:* `venv\Scripts\activate`
+     - *На macOS/Linux:* `source venv/bin/activate`
+   - После активации в начале строки терминала появится надпись `(venv)`.
+5. Также можно настроить через интерфейс: `Settings` -> `Project: burnout_project` -> `Python Interpreter` -> `Add Interpreter` -> `Virtualenv Environment`.
 
 ---
 
 ## 4. Установка зависимостей
 
-В нижней части окна PyCharm откройте вкладку **Terminal** и введите:
+Убедитесь, что ваш `venv` активирован (есть надпись `(venv)` в терминале), и введите:
 
 ```bash
 pip install django django-bootstrap5 django-ckeditor psycopg2-binary dj-database-url
