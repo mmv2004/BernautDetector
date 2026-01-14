@@ -56,37 +56,6 @@
                                     <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#assignModal{{ client.id }}">
                                         Назначить тест
                                     </button>
-                                    
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="assignModal{{ client.id }}" tabindex="-1" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header border-0">
-                                                    <h5 class="modal-title fw-bold">Назначить тест клиенту {{ client.username }}</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <form method="post">
-                                                    {% csrf_token %}
-                                                    <input type="hidden" name="action" value="assign">
-                                                    <input type="hidden" name="client_id" value="{{ client.id }}">
-                                                    <div class="modal-body text-start">
-                                                        <div class="mb-3">
-                                                            <label class="form-label">Выберите тест</label>
-                                                            <select name="test_id" class="form-select select2-test" required>
-                                                                {% for test in tests %}
-                                                                <option value="{{ test.id }}">{{ test.title }} [{{ test.get_category_display }}]</option>
-                                                                {% endfor %}
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer border-0">
-                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
-                                                        <button type="submit" class="btn btn-accent">Назначить</button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -97,4 +66,37 @@
         </div>
     </div>
 </div>
+
+{% for client in clients %}
+<!-- Modal for client {{ client.id }} -->
+<div class="modal fade" id="assignModal{{ client.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Назначить тест клиенту {{ client.username }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="assign">
+                <input type="hidden" name="client_id" value="{{ client.id }}">
+                <div class="modal-body text-start">
+                    <div class="mb-3">
+                        <label class="form-label">Выберите тест</label>
+                        <select name="test_id" class="form-select select2-test" required>
+                            {% for test in tests %}
+                            <option value="{{ test.id }}">{{ test.title }} [{{ test.get_category_display }}]</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-accent">Назначить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
 {% endblock %}
