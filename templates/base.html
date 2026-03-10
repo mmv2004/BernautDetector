@@ -276,6 +276,11 @@
             const content = document.getElementById('content');
             const overlay = document.getElementById('overlay');
             
+            // Only run sidebar logic if sidebar elements exist (not on login/register pages)
+            if (!sidebar || !content || !overlay) {
+                return;
+            }
+            
             function toggleSidebar() {
                 sidebar.classList.toggle('collapsed');
                 if (window.innerWidth >= 992) {
