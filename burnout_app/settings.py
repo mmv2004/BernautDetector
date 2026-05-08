@@ -4,13 +4,10 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-burnout-secret-key-replit'
+SECRET_KEY = 'django-insecure-burnout-secret-key'
 DEBUG = True
 ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS = [
-    'https://*.replit.dev',
-    'https://*.replit.app',
-]
+
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_HTTPONLY = False
@@ -59,7 +56,14 @@ TEMPLATES = [
 WSGI_APPLICATION = 'burnout_app.wsgi.application'
 
 DATABASES = {
-    'default': dj_database_url.config(default=os.environ.get('DATABASE_URL'))
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'burnout_db',
+        'USER': 'postgres',
+        'PASSWORD': 'ВВЕДИПАРОЛЬОТБД',
+        'HOST': '127.0.0.1',
+        'PORT': '5432',
+    }
 }
 
 AUTH_PASSWORD_VALIDATORS = [
