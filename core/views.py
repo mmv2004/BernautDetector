@@ -1,3 +1,5 @@
+from django.http import HttpResponseBadRequest
+from django.db import transaction
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
@@ -205,6 +207,7 @@ def register(request):
     return render(request, 'registration/register.html', {'is_register_page': True})
 
 @login_required
+@transaction.atomic
 def take_test(request, assignment_id=None, test_id=None):
     if assignment_id:
         assignment = get_object_or_404(Assignment, id=assignment_id, client=request.user)
@@ -225,21 +228,19 @@ def take_test(request, assignment_id=None, test_id=None):
     questions = Question.objects.filter(test=assignment.test).prefetch_related('options')
     
     if request.method == 'POST':
-        UserAnswer.objects.filter(assignment=assignment).delete()
+        selected = []
         for q in questions:
-            option_id = request.POST.get(f'q_{q.id}')
-            if option_id:
-                try:
-                    option = AnswerOption.objects.get(id=option_id)
-                    UserAnswer.objects.create(
-                        assignment=assignment,
-                        question=q,
-                        selected_option=option,
-                        value=option.value
-                    )
-                except AnswerOption.DoesNotExist:
-                    continue
-        
+            choice = request.POST.get(f'q_{q.pk}')
+            option = next((o for o in q.options.all() if str(o.pk) == choice), None)
+            if option is None:
+                return HttpResponseBadRequest('Выберите один вариант для каждого вопроса.')
+            selected.append(UserAnswer(assignment=assignment, question=q,
+                                       selected_option=option, value=option.value))
+        if not selected:
+            return HttpResponseBadRequest('В тесте нет вопросов.')
+        UserAnswer.objects.filter(assignment=assignment).delete()
+        UserAnswer.objects.bulk_create(selected)
+
         assignment.status = 'completed'
         assignment.completed_at = timezone.now()
         assignment.save()
